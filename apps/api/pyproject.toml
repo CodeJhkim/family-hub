@@ -1,0 +1,18 @@
+[project]
+name = "family-hub-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "alembic",
+    "pydantic-settings",
+    "pwdlib[argon2]",
+    "itsdangerous",
+    "python-dateutil",
+    "python-telegram-bot>=21,<23",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
