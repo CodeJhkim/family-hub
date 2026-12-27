@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { api, CalendarEvent, dateKey, Member } from "./api";
 import { EventForm } from "./EventForm";
+import { Knowledge, KnowledgeSettings } from "./Knowledge";
 import "./style.css";
 
 const button = "rounded-md border border-stone-300 px-3 py-2 text-sm font-medium hover:bg-stone-100";
@@ -107,7 +108,7 @@ function Calendar({ actor, logout }: { actor: Member; logout: () => void }) {
   const [items, setItems] = useState<CalendarEvent[]>([]);
   const [upcoming, setUpcoming] = useState<CalendarEvent[]>([]);
   const [editor, setEditor] = useState<CalendarEvent | null | undefined>();
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [screen, setScreen] = useState<"calendar" | "knowledge" | "settings">("calendar");
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
   const firstDay = new Date(month.getFullYear(), month.getMonth(), 1);
@@ -150,12 +151,17 @@ function Calendar({ actor, logout }: { actor: Member; logout: () => void }) {
       <h1 className="text-2xl font-semibold">Family Hub</h1>
       <nav className="flex flex-wrap items-center gap-2">
         <span className="text-sm">{actor.display_name}</span>
-        <button className={button} onClick={() => setSettingsOpen(!settingsOpen)}>{settingsOpen ? "캘린더" : "가족 설정"}</button>
+        <button className={button} onClick={() => setScreen("calendar")}>캘린더</button>
+        <button className={button} onClick={() => setScreen("knowledge")}>지식 베이스</button>
+        <button className={button} onClick={() => setScreen("settings")}>가족 설정</button>
         <button className={button} onClick={logout}>로그아웃</button>
       </nav>
     </header>
     {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
-    {settingsOpen ? <Settings actor={actor} members={members} refresh={() => setRevision(revision + 1)} /> : <>
+    {screen === "knowledge" ? <Knowledge /> : screen === "settings" ? <>
+      <Settings actor={actor} members={members} refresh={() => setRevision(revision + 1)} />
+      {actor.role === "admin" && <KnowledgeSettings />}
+    </> : <>
       <div className="my-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button aria-label="지난달" className={button} onClick={() => move(-1)}>‹</button>

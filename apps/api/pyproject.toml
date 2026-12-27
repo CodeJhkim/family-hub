@@ -10,9 +10,15 @@ dependencies = [
     "pydantic-settings",
     "pwdlib[argon2]",
     "itsdangerous",
+    "google-auth-oauthlib",
+    "httpx",
     "python-dateutil",
+    "python-multipart",
+    "pypdfium2",
+    "pillow",
+    "python-docx",
     "python-telegram-bot>=21,<23",
 ]
 
 [dependency-groups]
-dev = ["pytest", "httpx"]
+dev = ["pytest"]

@@ -148,6 +148,7 @@ def apply_event(db, event, data):
         raise HTTPException(422, "등록되지 않은 가족 구성원이 포함돼 있습니다.")
     for key in ("title", "description", "location", "start_at", "end_at", "is_all_day", "notify_channel"):
         setattr(event, key, getattr(data, key))
+    event.updated_at = datetime.now(ZoneInfo("UTC")).replace(tzinfo=None)
     event.recurrence_rule = data.rule()
     event.recurrence_until = data.recurrence_until.isoformat() if data.recurrence_until and event.recurrence_rule else None
     db.add(event)
@@ -160,9 +161,11 @@ def apply_event(db, event, data):
 
 @router.post("", status_code=201)
 async def create(data: EventInput, actor: CurrentMember, db: Db):
+    from .google_sync import enroll_event
     from .notifications import queue_change
     event = Event(created_by=actor.id)
     apply_event(db, event, data)
+    enroll_event(db, event, actor, data.participant_ids)
     queue_change(db, event, actor, "등록", data.participant_ids)
     db.commit()
     return serialize(event, data.participant_ids, data.offsets, actor)

@@ -16,6 +16,12 @@ class Settings(BaseSettings):
     family_hub_secure_cookie: bool = False
     telegram_bot_token: SecretStr | None = None
     family_hub_telegram_group_id: int | None = None
+    family_hub_google_sync_enabled: bool = False
+    family_hub_kb_ollama_url: str = "http://127.0.0.1:11434"
+    family_hub_kb_ollama_model: str | None = None
+    family_hub_kb_lm_studio_url: str = "http://127.0.0.1:1234"
+    family_hub_kb_lm_studio_model: str | None = None
+    tavily_api_key: SecretStr | None = None
 
 
 settings = Settings()
