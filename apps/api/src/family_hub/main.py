@@ -6,8 +6,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, calendar, telegram_bot
-from .db import ROOT
+from . import auth, calendar, knowledge, telegram_bot
+from .db import ROOT, settings
+from .google_sync import run_google_sync
 from .notifications import run_scheduler
 
 log = logging.getLogger(__name__)
@@ -30,13 +31,17 @@ async def lifespan(app):
             raise
     else:
         log.info("Telegram token is unset. Notifications use dry-run mode.")
-    scheduler = asyncio.create_task(run_scheduler(app.state.bot))
+    tasks = [asyncio.create_task(run_scheduler(app.state.bot))]
+    if settings.family_hub_google_sync_enabled:
+        tasks.append(asyncio.create_task(run_google_sync()))
     try:
         yield
     finally:
-        scheduler.cancel()
-        with suppress(asyncio.CancelledError):
-            await scheduler
+        for task in tasks:
+            task.cancel()
+        for task in tasks:
+            with suppress(asyncio.CancelledError):
+                await task
         if telegram is not None:
             await telegram.updater.stop()
             await telegram.stop()
@@ -46,6 +51,7 @@ async def lifespan(app):
 app = FastAPI(title="Family Hub", lifespan=lifespan)
 app.include_router(auth.router)
 app.include_router(calendar.router)
+app.include_router(knowledge.router)
 app.include_router(telegram_bot.router)
 
 

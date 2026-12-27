@@ -16,5 +16,8 @@
 | 002 | [데이터 저장소 및 RAG 검색 전략](002-storage-and-rag-strategy.md) | `accepted` | 2026-12-11 | SQLite(WAL) + FTS5 + 벡터 하이브리드 |
 | 003 | [텔레그램 봇 연동, 일정 알림 스케줄러 및 최소 보안 정책](003-telegram-bot-notifications-and-security.md) | `accepted` | 2026-12-11 | Long Polling, 4인 화이트리스트, 구성원 로그인 |
 | 004 | [로컬 LLM(LM Studio Qwen) 및 웹 검색 결합 Q&A 파이프라인](004-local-llm-and-web-search-qa-pipeline.md) | `accepted` | 2026-12-11 | LM Studio OpenAI 호환 + DuckDuckGo/Tavily |
+| 005 | [전용 Google Calendar 양방향 동기화](005-google-calendar-dedicated-sync.md) | `accepted` | 2026-12-27 | 앱 생성 캘린더, dad 단독 시험 |
+| 006 | [지식 추출 처리 우선순위](006-local-knowledge-extraction.md) | `accepted` | 2026-12-27 | Ollama·LM Studio·Markdown |
+| 007 | [첫 가족 Q&A의 검색과 답변 방식](007-family-qa-first-release.md) | `accepted` | 2026-12-27 | Ollama·FTS5·개인 DM |
 
 > 상태 값: `proposed` · `accepted` · `deprecated` · `superseded`
